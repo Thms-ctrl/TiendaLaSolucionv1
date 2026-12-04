@@ -18,7 +18,7 @@ Si bien, el proyecto se describe meramente para su uso en la terminal, consider�
 + SQLite3
 
 ## Overview del programa
-El sistema posee las siguientes secciones y:
+El sistema está compuesto por las siguientes secciones:
 + Inicio de sesión
 + Barra de estado
 + Dashboard
@@ -30,7 +30,7 @@ El sistema posee las siguientes secciones y:
 + Panel de administración (admin only)
 
 ### Inicio de sesión
-Realiza una verificación con los usuarios permitidos de pila dentro de la base de datos física creada al momento de ejecutar el programa por primera vez. De no ser admitido, mostrará un pop-up informando al usuario, caso contrario, dará acceso al sistema principal
+Verifica las credenciales del usuario contra los registros almacenados en la base de datos SQLite. Si las credenciales son válidas, permite el acceso al sistema principal; de lo contrario, muestra un mensaje de error.
 
 ![Login UI](assets/login.png)
 
@@ -74,15 +74,22 @@ Esta pantalla aparece al cerrar la caja, aparecerá cuando el usuario intente in
 ![Closed dashboard UI](assets/dashboardC.png)
 
 ### Panel de administración
-Este solo se encuentra disponible para los administradores; permite ver los inicios de sesión realizados (max limit 100), incluyendo el id, nombre y fecha en la que el usuario ingresó al sistema.
+Este solo se encuentra disponible para los administradores; permite ver los inicios de sesión realizados (límite de 100 registros), incluyendo el id, nombre y fecha en la que el usuario ingresó al sistema.
 
 ![Admin UI](assets/admin.png)
+
+## Afiche técnico
+⚠️ El proyecto fue probado en Python 3.14.7, el tipo de variable datetime utilizado en la base de datos está obsoleta. 
+
+❔ No se necesitan paquetes externos para la instalación.
+
+❔ Cuando el programa se ejecuta por primera vez se crea la base de datos con las tablas de usuarios (contiene valores prestablecidos) e inicios de sesión.
 
 ## Uso del programa
 1. Verifica que tengas Python instalado
 2. Clona o descarga los archivos del repositorio
 3. Verifica que el ícono y caja.py se encuentren en el mismo repositorio (si quieres que tenga el ícono la ventana)
-4. Corre el programa:
+4. Ejecuta el programa:
 ```bash
 # Verifica que estés en la ubicación del archivo!
 python caja.py
