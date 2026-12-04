@@ -1,0 +1,8 @@
+# Exe
+build/
+dist/
+*.spec
+
+# Other
+*.env
+*.bat
