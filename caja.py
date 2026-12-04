@@ -50,7 +50,7 @@ class caja:
 
         def crearBotonDeAdmin():
             '''Actualiza el panel de administración'''
-            self.cursor.execute('SELECT id, nombre, tiempo FROM sesiones ORDER BY tiempo DESC LIMIT 100')
+            self.cursor.execute('SELECT id, nombre, fecha FROM sesiones ORDER BY fecha DESC LIMIT 100')
             for row in self.cursor.fetchall():
                 self.iniciosDeSesion.insert('', tk.END, values=row)
 
